@@ -12,3 +12,21 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(vocabulary('كتاب كتاب قلم'), {'كتاب': 2, 'قلم': 1})
     def test_empty(self):
         self.assertEqual(tokenize(''), [])
+        self.assertEqual(vocabulary(''), {})
+    def test_canonical_hamza(self):
+        self.assertEqual(strip_diacritics('ا\u0654'), 'أ')
+    def test_preserve_alef(self):
+        self.assertEqual(normalize('أَحْمَد', fold_alef=False), 'أحمد')
+    def test_tatweel(self):
+        self.assertEqual(tokenize('كـتاب'), ['كتاب'])
+    def test_arabic_digits(self):
+        self.assertEqual(tokenize('كتاب١٢قلم'), ['كتاب', 'قلم'])
+    def test_symbols(self):
+        self.assertEqual(tokenize('كتاب۞قلم'), ['كتاب', 'قلم'])
+    def test_mixed_script(self):
+        self.assertEqual(tokenize('abc كتاب xyz قلم'), ['كتاب', 'قلم'])
+    def test_idempotence(self):
+        text = 'إِنَّ العَرَبِيَّةَ'
+        self.assertEqual(normalize(normalize(text)), normalize(text))
+    def test_preserve_non_arabic(self):
+        self.assertEqual(strip_diacritics('café'), 'café')
