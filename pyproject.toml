@@ -1,12 +1,20 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "lisankit"
 version = "0.1.0"
-description = "Dependency-free Arabic text utilities"
+description = "Dependency-free Arabic text preprocessing utilities"
 requires-python = ">=3.10"
 readme = "README.md"
-license = {file = "LICENSE"}
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["arabic", "nlp", "text-processing"]
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Topic :: Text Processing :: Linguistic"]
+[project.urls]
+Repository = "https://github.com/rayyanhafiz/lisankit"
+Issues = "https://github.com/rayyanhafiz/lisankit/issues"
+[project.scripts]
+lisankit = "lisankit.cli:main"
 [tool.setuptools]
 packages = ["lisankit"]
