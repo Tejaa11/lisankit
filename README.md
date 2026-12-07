@@ -42,7 +42,7 @@ Run `python -m unittest discover -s tests -v` from the project root. See the con
 ## Roadmap
 
 - Validate Unicode edge cases with Arabic speakers.
-- Add a CLI and a browser playground.
+- Expand CLI and browser accessibility testing.
 - Develop examples using appropriately licensed educational texts.
 
 No external adoption or contribution metrics are claimed. MIT licensed.
@@ -50,3 +50,7 @@ No external adoption or contribution metrics are claimed. MIT licensed.
 ## Browser playground
 
 The static website lives in `docs/`. Preview locally using `python -m http.server 8000 --directory docs`, then visit `http://localhost:8000`. Run browser-core tests using `node --test tests/web.test.mjs`. For GitHub Pages, select Settings → Pages → Deploy from a branch → main → /docs. The expected public address is https://rayyanhafiz.github.io/lisankit/ once Pages is enabled. Text is processed locally in the browser; the web implementation is experimental and may differ from Python on uncommon Unicode characters.
+
+## Command line
+
+After local installation: `lisankit strip --text "كِتَابٌ"`, `lisankit frequency --file sample.txt`, or `python -m lisankit tokens --text "كتاب قلم"`. Omit source flags to read stdin. Tokens and frequencies produce JSON. Files must be UTF-8. PyPI publication is pending; see [release checklist](RELEASING.md).
