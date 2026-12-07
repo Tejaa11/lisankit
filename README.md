@@ -46,3 +46,7 @@ Run `python -m unittest discover -s tests -v` from the project root. See the con
 - Develop examples using appropriately licensed educational texts.
 
 No external adoption or contribution metrics are claimed. MIT licensed.
+
+## Browser playground
+
+The static website lives in `docs/`. Preview locally using `python -m http.server 8000 --directory docs`, then visit `http://localhost:8000`. Run browser-core tests using `node --test tests/web.test.mjs`. For GitHub Pages, select Settings → Pages → Deploy from a branch → main → /docs. The expected public address is https://rayyanhafiz.github.io/lisankit/ once Pages is enabled. Text is processed locally in the browser; the web implementation is experimental and may differ from Python on uncommon Unicode characters.
