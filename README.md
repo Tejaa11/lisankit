@@ -1,34 +1,48 @@
-# LisanKit
+# LisanKit | لسان كِت
 
-Open-source Arabic text processing toolkit for educators, researchers and AI developers. Experimental Python prototype (v0.1.0), with no runtime dependencies.
+[العربية](README.ar.md) · [Contributing](CONTRIBUTING.md) · [MIT License](LICENSE)
+
+A small, dependency-free Python toolkit for modern Arabic text preprocessing, designed for educators, researchers and developers. **Experimental prototype**, not a morphological analyzer or a validated Quranic text processor.
 
 ## Quick start
 
-Requires Python 3.10+. Clone this repository and run from its root.
+Requires Python 3.10+. From a terminal:
+
+```sh
+git clone https://github.com/rayyanhafiz/lisankit.git
+cd lisankit
+python -m pip install .
+```
 
 ```python
 from lisankit import strip_diacritics, normalize, tokenize, vocabulary
-print(strip_diacritics('كِتَابٌ'))  # كتاب
-print(vocabulary('كتاب كتاب قلم'))  # {'كتاب': 2, 'قلم': 1}
+
+strip_diacritics("كِتَابٌ")  # كتاب
+normalize("إِنْسَان")  # انسان
+normalize("أَحْمَد", fold_alef=False)  # أحمد
+tokenize("كتاب١٢قلم")  # ['كتاب', 'قلم']
+vocabulary("كتاب كتاب قلم")  # {'كتاب': 2, 'قلم': 1}
 ```
 
-Run tests: `python -m unittest discover -s tests -v`.
+## API and limitations
 
-## Limitations
+| Function | Behavior |
+|---|---|
+| strip_diacritics(text) | NFC composition and removal of selected Arabic combining marks |
+| normalize(text, *, fold_alef=True) | Remove marks and tatweel; optionally fold alef variants |
+| tokenize(text) | Contiguous Arabic letters; punctuation and numbers separate words |
+| vocabulary(text) | Token counts in first-seen order |
 
-Normalization is lossy; retain source text, especially religious and scholarly texts. Tokenization is basic, not morphological segmentation. Persian and Urdu support is not validated.
+Normalization is lossy. Preserve original texts, especially religious and scholarly sources. Arabic-script languages other than Arabic and presentation-form glyphs are not comprehensively validated. Tokenization does not segment clitics.
 
-## Contributing
+## Development
 
-Open an issue with a real use case or reproducible bug before substantial changes. Include tests and explain linguistic assumptions. Review changes for correctness.
+Run `python -m unittest discover -s tests -v` from the project root. See the contribution guide for review requirements.
 
 ## Roadmap
 
-- Validate Unicode coverage with Arabic speakers.
-- Add optional normalization policies and a command-line interface.
-- Build an educational corpus from appropriately licensed text.
-- Document real-world integrations and limitations.
+- Validate Unicode edge cases with Arabic speakers.
+- Add a CLI and a browser playground.
+- Develop examples using appropriately licensed educational texts.
 
-Early prototype; no adoption or external contributors claimed.
-
-See LICENSE for licensing terms.
+No external adoption or contribution metrics are claimed. MIT licensed.
